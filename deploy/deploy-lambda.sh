@@ -10,8 +10,11 @@
 APP_NAME=$1
 ROOT_PATH="$PWD"
 
-# Install dependencies
-pip install --target ./package requests~=2.31.0 "urllib3<2"
+# Clean previous build
+rm -rf package "$APP_NAME.zip"
+
+# Install dependencies from requirements.txt
+pip install --target ./package -r requirements.txt
 
 # Zip dependencies
 cd package/
